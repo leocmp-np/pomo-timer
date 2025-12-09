@@ -1,0 +1,75 @@
+<!DOCTYPE html><!--tipo di documento-->
+
+<html lang = "en"><!--per indicizzare correttamente per i motori di ricerca-->
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name = "viewport" content="width=device-width, initial-scale=1.0">
+        <title>Pomo Timer</title>
+        <link rel="shortcut icon" href="favicon.png" type="image/png">
+        <link rel="stylesheet" href="my-css-file.css">
+    </head>
+
+    <body>
+        <script src="miofile.js"></script>
+        <h1>POMO TIMER</h1>
+        <fieldset>
+            <legend>Pannello Pomodoro</legend>
+            <h3 id="timer">25:00</h3>
+            <button id="initTimer">AVVIA</button>
+        </fieldset>
+
+        <script>
+            let clicked = false;
+            let tempoRimasto = 25 * 60;
+            const myButton = document.querySelector('button');
+            const textNotify = document.querySelector('#initTimer');
+            const timerDisplay = document.querySelector('#timer');
+            let intervallo;
+
+            function changeText(){
+                textNotify.innerHTML = "PAUSA";
+            }
+
+            function changeText2(){
+                textNotify.innerHTML = "AVVIA";
+            }
+
+            function aggiornaTimer(){
+                const minuti = Math.floor(tempoRimasto/60);
+                let secondi = tempoRimasto % 60;
+
+                //Estetica
+                if(secondi < 10){
+                    secondi = '0' + secondi;
+                }
+
+                timerDisplay.innerText = `${minuti}:${secondi}`;
+                if(tempoRimasto > 0){
+                    tempoRimasto--;
+                }else{
+                    clearInterval(contoAllaRovescia);
+                    timerDisplay.innerText = "Tempo Scaduto";
+                }
+            }
+
+            function avviaTutto(){
+                intervallo = setInterval(aggiornaTimer,1000);
+                
+            }
+
+            myButton.addEventListener('click', ()=>{
+                if(!clicked){
+                    clicked = true;
+                    changeText();
+                    avviaTutto();
+                }else{
+                    clicked = false;
+                    changeText2();
+                }
+            })
+
+        </script>
+    </body>
+
+</html>
