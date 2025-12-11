@@ -11,124 +11,35 @@
     </head>
 
     <body>
-        <script src="miofile.js"></script>
         <h1 id="main-title">POMO TIMER</h1>
         <fieldset>
             <legend>Pannello Pomodoro</legend>
+            <h4 id="timer-text"></h4>
             <h3 id="timer-display"></h3>
             <button id="start-btn">AVVIA</button>
             <button id="stop-btn" disabled>STOP</button>
+            <button id="reset-btn">RESET</button>
         </fieldset>
         <br>
-        <fieldset>
-            <legend>Impostazioni Timer</legend>
-            <label for="minuti-pomodoro">Minutaggio</label>
-            <input type="number" id="minuti-pomodoro" value="25" min="1">
 
-            <button id="btn-aggiornamento">Aggiorna</button>
+        <fieldset class="colonna">
+            <legend>Impostazioni Timer</legend>
+
+            <div>
+                <label for="minuti-pomodoro">Minuti Timer Lavoro</label>
+                <input type="number" id="minuti-pomodoro" value="25" min="1">
+                <button id="btn-aggiornamento">Aggiorna</button>
+            </div>
+
+            <div>
+                <label for="minuti-pausa-pomodoro">Minuti Timer Pausa   </label>
+                <input type="number" value="10" min="1" id="minuti-pausa-pomodoro">
+                <button id="btn-aggiornamento-pausa">Aggiorna</button>
+            </div>
+
         </fieldset>
 
-        <script>
-            // 1. Dichiariamo tempoRimasto, ma lo lasciamo a 0 per ora
-            let tempoRimasto = 0; 
-            let minutiTimer = null;
-            let countdown = null;
-            let timerDisplay = document.getElementById('timer-display');
-
-            // Inizializzazione
-            setDefaultDisplayTimer();
-
-            let btnAggiornamento = document.getElementById('btn-aggiornamento');
-
-            btnAggiornamento.addEventListener('click', () => {
-                let defMinutes = getMinutes();
-                if (defMinutes == 0) {
-                    alert("Pls insert at least 1");
-                } else {
-                    aggiornaDisplayTimer(defMinutes);
-                    // 2. FONDAMENTALE: Quando aggiorniamo il display, aggiorniamo anche il tempo rimasto!
-                    tempoRimasto = defMinutes * 60;
-                    
-                    // Se il timer stava andando, lo fermiamo per evitare confusione
-                    if(countdown) {
-                        clearInterval(countdown);
-                        countdown = null;
-                    }
-                }
-            })
-
-            const startBtn = document.getElementById("start-btn");
-            
-
-            startBtn.addEventListener('click', () => {
-                // Evita doppi click
-                //if(countdown) return;
-                startBtn.setAttribute('disabled','');
-                stopBtn.removeAttribute('disabled');
-
-                // Se l'utente non ha mai cliccato "Aggiorna" e parte subito,
-                // calcoliamo il tempo basandoci sull'input attuale
-                if(tempoRimasto === 0) {
-                    tempoRimasto = getMinutes() * 60;
-                }
-                console.log("Avvio Timer")
-                countdown = setInterval(dinamicaTimer, 1000);
-            })
-
-            const stopBtn = document.getElementById('stop-btn');
-
-            stopBtn.addEventListener('click',()=>{
-                console.log("Stop Timer");
-                stopBtn.setAttribute('disabled','');
-                startBtn.removeAttribute('disabled');
-
-                if(countdown){
-                    clearInterval(countdown);
-                    countdown = null;
-                }
-                
-            })
-
-            function dinamicaTimer() {
-                    // Qui usiamo tempoRimasto che ora è stato aggiornato correttamente dai bottoni
-                    let minuti = Math.floor(tempoRimasto / 60);
-                    let secondi = tempoRimasto % 60;
-
-                    if (secondi < 10) {
-                        secondi = '0' + secondi;
-                    }
-
-                    timerDisplay.innerText = `${minuti}:${secondi}`;
-                    
-                    if (tempoRimasto > 0) {
-                        tempoRimasto--;
-                    } else {
-                        clearInterval(countdown);
-                        countdown = null; // Resetta variabile
-                        timerDisplay.innerText = "Fine";
-                        tempoRimasto = 0; // Reset tempo
-                    }
-                }
-
-                function getMinutes() {
-                    let minutiPomodoro = document.getElementById('minuti-pomodoro');
-                    let valueMinuti = parseInt(minutiPomodoro.value); 
-                    minutiTimer = valueMinuti;
-                    return minutiTimer;
-                }
-
-                function aggiornaDisplayTimer(val) {
-                    timerDisplay.innerText = val + ":00";
-                }
-
-                function setDefaultDisplayTimer() {
-                    let defMinutes = getMinutes();
-                    // Aggiorniamo anche qui all'inizio
-                    tempoRimasto = defMinutes * 60; 
-                    aggiornaDisplayTimer(defMinutes);
-                }
-
-        </script>
+        <script src="miofile.js"></script>
     </body>
 
 </html>

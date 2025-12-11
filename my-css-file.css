@@ -3,3 +3,16 @@
 #main-title{
     text-align: center;
 }
+
+.colonna{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.colonna label{
+    display: inline-block;
+    width: 160px;
+    text-align: right;
+    margin-right: 5px;
+}
