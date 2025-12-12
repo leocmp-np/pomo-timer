@@ -4,9 +4,15 @@ const startBtn = document.getElementById('start-btn');
 const stopBtn = document.getElementById('stop-btn');
 const btnAggiornamento = document.getElementById('btn-aggiornamento');
 const resetBtn = document.getElementById('reset-btn');
+const pomoCounterDisplay = document.getElementById('pomo-counter');
 
 const inputMinuti = document.getElementById('minuti-pomodoro');
 const inputMinutiPausa = document.getElementById('minuti-pausa-pomodoro');
+
+const inputSecondi = document.getElementById('secondi-pomodoro');
+const inputSecondiPausa = document.getElementById('secondi-pausa-pomodoro');
+
+
 
 const btnAggiornamentoPausa = document.getElementById('btn-aggiornamento-pausa');
 const timerText = document.getElementById('timer-text');
@@ -17,23 +23,31 @@ let tempoRimasto = 0;      // Conterrà i secondi totali
 const audioFine = new Audio("audio/alarm.wav");
 let pauseInit = false;
 
+let pomoCounter = 0;
+
 // --- 3. INIZIALIZZAZIONE ---
 // Appena carica la pagina, impostiamo il display
 setDefaultDisplayTimer();
+pomoCounterDisplay.innerText = "COMPLETATI: " + pomoCounter;
 
 // --- 4. GESTIONE EVENTI (CLICK) ---
 
 // BOTTONE AGGIORNA
 btnAggiornamento.addEventListener('click', () => {
     let minutiScelti = getMinutes();
-    
+    let secondiScelti = getSeconds();
+
     if (minutiScelti <= 0) {
         alert("Inserisci un numero maggiore di 0");
     } else {
         // Aggiorna la variabile globale e il display
-        tempoRimasto = minutiScelti * 60;
-        aggiornaDisplayTimer(minutiScelti);
-        
+        tempoRimasto = (minutiScelti * 60) + secondiScelti;
+        if(pauseInit){
+            alert("Possibile solo durante Lavoro");
+            return;
+        }else{
+            aggiornaDisplayTimer(minutiScelti,secondiScelti);
+        }
         // Se stavi contando, resetta tutto
         fermaTimer();
     }
@@ -41,16 +55,18 @@ btnAggiornamento.addEventListener('click', () => {
 
 btnAggiornamentoPausa.addEventListener('click',()=>{
     let minutiScelti = getPauseMinutes();
+    let secondiScelti = getSeconds();
+
     if (minutiScelti <= 0) {
         alert("Inserisci un numero maggiore di 0");
     }else {
         // Aggiorna la variabile globale e il display
-        tempoRimasto = minutiScelti * 60;
+        tempoRimasto = (minutiScelti * 60) + secondiScelti;
         if(!pauseInit){
             alert("Possibile solo durante pausa");
             return;
         }else{
-            aggiornaDisplayTimer(minutiScelti);
+            aggiornaDisplayTimer(minutiScelti,secondiScelti);
         }
         // Se stavi contando, resetta tutto
         fermaTimer();
@@ -65,17 +81,20 @@ startBtn.addEventListener('click', () => {
     // Se tempoRimasto è 0 (es. utente non ha cliccato aggiorna), leggiamo l'input ora
     if (tempoRimasto === 0) {
         let minuti = 0;
+        let secondi = 0;
         if(!pauseInit){
-             minuti = getMinutes();
+            minuti = getMinutes();
+            secondi = getSeconds();
         }else{
             minuti = getPauseMinutes();
+            secondi = getPauseSeconds();
         }
-        tempoRimasto = minuti * 60;
+        tempoRimasto = (minuti * 60) + secondi;
     }
 
     // Parte il timer
     dinamicaTimer(); // Eseguiamo subito per togliere il ritardo di 1 sec
-    countdown = setInterval(dinamicaTimer, 10);
+    countdown = setInterval(dinamicaTimer, 1000);
 
     // GESTIONE BOTTONI (UI)
     startBtn.disabled = true; // Disabilita Start
@@ -99,9 +118,12 @@ function dinamicaTimer() {
     let minuti = Math.floor(tempoRimasto / 60);
     let secondi = tempoRimasto % 60;
 
+
     // Formattazione: aggiunge lo zero se minore di 10 (es. "05")
     if (secondi < 10) {
         secondi = '0' + secondi;
+    }else if(minuti < 10){
+        minuti = '0' + minuti;
     }
 
     timerDisplay.innerText = `${minuti}:${secondi}`;
@@ -120,6 +142,7 @@ function dinamicaTimer() {
         }else{
             pauseInit = true;
             setPauseDisplayTimer();
+            updatePomoCounter();
         }
     }
 }
@@ -141,6 +164,7 @@ function timerReset(){
     setDefaultDisplayTimer();
 }
 
+//FUNZIONI PER OTTENERE MINUTI E SECONDI
 function getMinutes() {
     // valueAsNumber è comodo: restituisce numero o NaN
     let val = inputMinuti.valueAsNumber;
@@ -153,21 +177,43 @@ function getPauseMinutes(){
     return val || 0;
 }
 
-function aggiornaDisplayTimer(val) {
-    timerDisplay.innerText = val + ":00";
+function getSeconds(){
+    let val = inputSecondi.valueAsNumber;
+    return val || 0;
+}
+
+function getPauseSeconds(){
+    let val = inputSecondiPausa.valueAsNumber;
+    return val || 0;
+}
+
+
+
+function aggiornaDisplayTimer(valMin,valSec) {
+
+    if(valSec < 10)
+        valSec = '0' + valSec;
+    timerDisplay.innerText = valMin +":"+ valSec;
+}
+
+function updatePomoCounter(){
+    pomoCounter += 1;
+    pomoCounterDisplay.innerText = "COMPLETATI: " + pomoCounter;
 }
 
 //funzione richiamata una solo volta all'avvio del sito
 function setDefaultDisplayTimer() {
     let defMinutes = getMinutes();
-    tempoRimasto = defMinutes * 60;
+    let defSeconds = getSeconds();
+    tempoRimasto = (defMinutes * 60) + defSeconds;
     timerText.innerHTML="LAVORO";
-    aggiornaDisplayTimer(defMinutes);
+    aggiornaDisplayTimer(defMinutes,defSeconds);
 }
 
 function setPauseDisplayTimer() {
     let defMinutes = getPauseMinutes();
-    tempoRimasto = defMinutes * 60;
+    let defSeconds = getPauseSeconds();
+    tempoRimasto = (defMinutes * 60) + defSeconds;
     timerText.innerHTML="PAUSA";
-    aggiornaDisplayTimer(defMinutes);
+    aggiornaDisplayTimer(defMinutes,defSeconds);
 }

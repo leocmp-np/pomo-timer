@@ -12,7 +12,77 @@
 
 .colonna label{
     display: inline-block;
-    width: 160px;
+    width: 50px;
     text-align: right;
     margin-right: 5px;
+}
+
+.colonna input{
+    width: 35px;
+}
+
+.colonna span{
+    margin-top: 10px;
+    display: inline-block;
+    width: 150px;
+}
+
+/* --- INIZIO RESPONSIVE (Per cellulari) --- */
+
+@media (max-width: 600px) {
+/* "L'asterisco" seleziona TUTTI gli elementi della pagina */
+    * {
+        box-sizing: border-box;
+    }
+    /* 1. Allarghiamo il contenitore principale */
+    .colonna {
+        width: 100%; /* Occupa tutto lo schermo */
+        align-items: flex-start; /* Allinea tutto a sinistra */
+    }
+
+    #timer-display{
+        font-size: 5rem;
+        text-align: center;
+        margin: 20px 0;
+        font-weight: bold;
+
+        font-family: 'Courier New', Courier, monospace;
+    }
+
+    fieldset {
+        text-align: center;
+    }
+
+    /* 2. Trasformiamo le etichette (Label) */
+    .colonna label {
+        display: block;      /* Non più in linea, ma va a capo */
+        width: 100%;         /* Occupa tutta la larghezza disponibile */
+        text-align: left;    /* Testo allineato a sinistra (più naturale su mobile) */
+        margin-bottom: 5px;  /* Spazio sotto la scritta prima dell'input */
+        font-size: 1.1rem;   /* Testo un po' più grande */
+    }
+
+    /* 3. Ingrandiamo gli Input per le dita */
+    .colonna input {
+        width: 100%;         /* Largo quanto lo schermo */
+        height: 45px;        /* Più alto per facilitare il tocco */
+        font-size: 1.2rem;   /* Numeri grandi */
+        margin-bottom: 15px; /* Spazio sotto l'input */
+        box-sizing: border-box; /* Evita che il padding sbordi fuori dallo schermo */
+    }
+
+    /* 4. Sistemiamo anche lo Span (se serve) */
+    .colonna span {
+        width: 100%;
+        display: block;
+        text-align: center;
+    }
+    
+    /* 5. Rendiamo i bottoni grandi */
+    button {
+        width: 100%;
+        padding: 15px;
+        font-size: 1.1rem;
+        margin-top: 10px;
+    }
 }

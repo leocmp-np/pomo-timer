@@ -19,21 +19,31 @@
             <button id="start-btn">AVVIA</button>
             <button id="stop-btn" disabled>STOP</button>
             <button id="reset-btn">RESET</button>
+            <h3 id="pomo-counter"></h3>
         </fieldset>
         <br>
 
         <fieldset class="colonna">
             <legend>Impostazioni Timer</legend>
 
-            <div>
-                <label for="minuti-pomodoro">Minuti Timer Lavoro</label>
+            <div class="settings">
+                <span><b>Timer Lavoro: </b></span>
+                <label for="minuti-pomodoro">Minuti</label>
                 <input type="number" id="minuti-pomodoro" value="25" min="1">
+
+                <label for="secondi-pomodoro">Secondi</label>
+                <input type="number" id = "secondi-pomodoro" value="0" min="0">
+
                 <button id="btn-aggiornamento">Aggiorna</button>
             </div>
 
-            <div>
-                <label for="minuti-pausa-pomodoro">Minuti Timer Pausa   </label>
+            <div class="settings">
+                <span><b>Timer Pausa: </b></span>
+                <label for="minuti-pausa-pomodoro">Minuti</label>
                 <input type="number" value="10" min="1" id="minuti-pausa-pomodoro">
+
+                <label for="secondi-pausa-pomodoro">Secondi</label>
+                <input type="number" id = "secondi-pausa-pomodoro" value="0" min="0">
                 <button id="btn-aggiornamento-pausa">Aggiorna</button>
             </div>
 
