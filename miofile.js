@@ -12,7 +12,14 @@ const inputMinutiPausa = document.getElementById('minuti-pausa-pomodoro');
 const inputSecondi = document.getElementById('secondi-pomodoro');
 const inputSecondiPausa = document.getElementById('secondi-pausa-pomodoro');
 
+/*
+Note:
 
+-se si clicca reset nel momento di pausa torna nel momento lavoro
+-aggiungere limitazioni ai minuti
+-magari fai una modalità timer normale e una per lo studio
+
+*/
 
 const btnAggiornamentoPausa = document.getElementById('btn-aggiornamento-pausa');
 const timerText = document.getElementById('timer-text');

@@ -12,20 +12,20 @@
 
     <body>
         <h1 id="main-title">POMO TIMER</h1>
-        <fieldset>
-            <legend>Pannello Pomodoro</legend>
+        <div id="main-timer">
             <h4 id="timer-text"></h4>
             <h3 id="timer-display"></h3>
-            <button id="start-btn">AVVIA</button>
-            <button id="stop-btn" disabled>STOP</button>
-            <button id="reset-btn">RESET</button>
+
+            <div id="btn-container">
+                <button id="start-btn" class="pomo-button">AVVIA</button>
+                <button id="stop-btn" class="pomo-button" disabled>STOP</button>
+                <button id="reset-btn" class="pomo-button">RESET</button>
+            </div>
             <h3 id="pomo-counter"></h3>
-        </fieldset>
+        </div>
         <br>
 
-        <fieldset class="colonna">
-            <legend>Impostazioni Timer</legend>
-
+        <div id="settings-container"> 
             <div class="settings">
                 <span><b>Timer Lavoro: </b></span>
                 <label for="minuti-pomodoro">Minuti</label>
@@ -34,7 +34,7 @@
                 <label for="secondi-pomodoro">Secondi</label>
                 <input type="number" id = "secondi-pomodoro" value="0" min="0">
 
-                <button id="btn-aggiornamento">Aggiorna</button>
+                <button id="btn-aggiornamento" class="pomo-button">Aggiorna</button>
             </div>
 
             <div class="settings">
@@ -44,10 +44,9 @@
 
                 <label for="secondi-pausa-pomodoro">Secondi</label>
                 <input type="number" id = "secondi-pausa-pomodoro" value="0" min="0">
-                <button id="btn-aggiornamento-pausa">Aggiorna</button>
+                <button id="btn-aggiornamento-pausa" class="pomo-button">Aggiorna</button>
             </div>
-
-        </fieldset>
+        </div>
 
         <script src="miofile.js"></script>
     </body>

@@ -4,6 +4,10 @@
     text-align: center;
 }
 
+
+body{
+    background-color: rgb(237, 78, 78);
+}
 .colonna{
     display: flex;
     flex-direction: column;
@@ -27,62 +31,73 @@
     width: 150px;
 }
 
+#timer-display{
+    font-size: 5rem;
+    font-weight: bold;
+    margin: 10px 0;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.pomo-button{
+    width: 70px;
+    height: 25px;
+    border-radius: 15px 15px 15px 15px;
+    cursor: pointer;
+    border: none;
+}
+
+#main-timer{
+    border: solid 1px;
+    border-radius: 15px 15px 15px 15px;
+    border-color: antiquewhite;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+#settings-container{
+    border: solid 1px;
+    border-radius: 15px 15px 15px 15px;
+    border-color: white;
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.settings input{
+    margin: 10px 10px;
+    width: 2rem;
+}
+
+/* Regola per ogni riga di impostazioni */
+.settings {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* O flex-start se li vuoi allineati a sinistra */
+    margin-bottom: 10px;
+}
+
+/* Regola specifica per il titolo "Timer Lavoro" / "Timer Pausa" */
+.settings span {
+    display: inline-block;
+    width: 130px;  /* Prova a cambiare questo numero se il testo va a capo */
+    text-align: right; 
+    margin-right: 10px;
+}
+
+/* La tua regola esistente per gli input (lasciala così o aggiustala) */
+.settings input {
+    margin: 0 5px; /* Ho ridotto un po' i margini */
+    width: 3rem;   /* Ho allargato un po' per farci stare 2 cifre comode */
+    padding: 5px;  /* Un po' di respiro interno */
+}
+
 /* --- INIZIO RESPONSIVE (Per cellulari) --- */
 
-@media (max-width: 600px) {
-/* "L'asterisco" seleziona TUTTI gli elementi della pagina */
-    * {
-        box-sizing: border-box;
-    }
-    /* 1. Allarghiamo il contenitore principale */
-    .colonna {
-        width: 100%; /* Occupa tutto lo schermo */
-        align-items: flex-start; /* Allinea tutto a sinistra */
-    }
-
-    #timer-display{
-        font-size: 5rem;
-        text-align: center;
-        margin: 20px 0;
-        font-weight: bold;
-
-        font-family: 'Courier New', Courier, monospace;
-    }
-
-    fieldset {
-        text-align: center;
-    }
-
-    /* 2. Trasformiamo le etichette (Label) */
-    .colonna label {
-        display: block;      /* Non più in linea, ma va a capo */
-        width: 100%;         /* Occupa tutta la larghezza disponibile */
-        text-align: left;    /* Testo allineato a sinistra (più naturale su mobile) */
-        margin-bottom: 5px;  /* Spazio sotto la scritta prima dell'input */
-        font-size: 1.1rem;   /* Testo un po' più grande */
-    }
-
-    /* 3. Ingrandiamo gli Input per le dita */
-    .colonna input {
-        width: 100%;         /* Largo quanto lo schermo */
-        height: 45px;        /* Più alto per facilitare il tocco */
-        font-size: 1.2rem;   /* Numeri grandi */
-        margin-bottom: 15px; /* Spazio sotto l'input */
-        box-sizing: border-box; /* Evita che il padding sbordi fuori dallo schermo */
-    }
-
-    /* 4. Sistemiamo anche lo Span (se serve) */
-    .colonna span {
-        width: 100%;
-        display: block;
-        text-align: center;
-    }
-    
-    /* 5. Rendiamo i bottoni grandi */
-    button {
-        width: 100%;
-        padding: 15px;
-        font-size: 1.1rem;
-        margin-top: 10px;
-    }
-}
+/*media (max-width: 600px) {}*/
